@@ -29,7 +29,7 @@ class Mobil_C extends Controller
             exit;
         }
         $ft_depan    = 'Depan' . $this->load->post('no_plat');
-        $ft_blkng     = 'Belakang' . $this->load->post('no_plat');
+        $ft_blkg     = 'Belakang' . $this->load->post('no_plat');
         $ft_interior = 'Interior' . $this->load->post('no_plat');
         $folder = dirname(__DIR__, 2) . '/img/';
         if (isset($_FILES['ft_depan']) && $_FILES['ft_depan']['error'] == 0) {
@@ -45,14 +45,14 @@ class Mobil_C extends Controller
                 echo "<script>alert('Gagal simpan gambar, cek ukuran dan format..!');</script>";
             }
         }
-        if (isset($_FILES['ft_blkng']) && $_FILES['ft_blkng']['error'] == 0) {
-            $file = $_FILES['ft_blkng'];
+        if (isset($_FILES['ft_blkg']) && $_FILES['ft_blkg']['error'] == 0) {
+            $file = $_FILES['ft_blkg'];
             $info = getimagesize($file['tmp_name']);
             $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png'];
             if ($info && isset($ext[$info['mime']]) && $file['size'] <= 2 * 1024 * 1024) {
-                $namaFileblkng = $ft_blkng . '.' . $ext[$info['mime']];
+                $namaFileblkng = $ft_blkg . '.' . $ext[$info['mime']];
                 if (move_uploaded_file($file['tmp_name'], $folder . $namaFileblkng)) {
-                    $ft_blkng = $namaFileblkng;
+                    $ft_blkg = $namaFileblkng;
                 }
             } else {
                 echo "<script>alert('Gagal simpan gambar, cek ukuran dan format..!');</script>";
@@ -80,7 +80,7 @@ class Mobil_C extends Controller
             'transmisi'  => $this->load->post('transmisi'),
             'thn_buat'   => $this->load->post('thn_buat'),
             'ft_depan'   => $ft_depan,
-            'ft_blkng'    => $ft_blkng,
+            'ft_blkg'    => $ft_blkg,
             'ft_interior' => $ft_interior,
             'hrg_hari'   => $this->load->post('hrg_hari'),
             'cttn_unit'  => $this->load->post('cttn_unit'),
@@ -141,29 +141,29 @@ public function UpdateMobil()
         $ft_depan = $ft_depan_asli;
     }
 
-    $ft_blkng = 'Belakang' . $this->load->post('no_plat');
-    $ft_blkng_asli = $this->load->post('ft_blkng_asli');
+    $ft_blkg = 'Belakang' . $this->load->post('no_plat');
+    $ft_blkg_asli = $this->load->post('ft_blkg_asli');
 
-    if (isset($_FILES['ft_blkng']) && $_FILES['ft_blkng']['error'] != 4) {
-        $nmgambar = $_FILES['ft_blkng']['tmp_name'];
-        $ekstensi = explode(".", $_FILES['ft_blkng']['name']);
+    if (isset($_FILES['ft_blkg']) && $_FILES['ft_blkg']['error'] != 4) {
+        $nmgambar = $_FILES['ft_blkg']['tmp_name'];
+        $ekstensi = explode(".", $_FILES['ft_blkg']['name']);
         $ekstensi = end($ekstensi);
-        $ft_blkng = $ft_blkng . '.' . $ekstensi;
-        $target_dir = dirname(__DIR__, 2) . '/img/' . $ft_blkng;
+        $ft_blkg = $ft_blkg . '.' . $ekstensi;
+        $target_dir = dirname(__DIR__, 2) . '/img/' . $ft_blkg;
 
         if ($ekstensi != "jpg" && $ekstensi != "png" && $ekstensi != "jpeg") {
             echo "<script>alert('Format gambar belakang harus jpg, png, atau jpeg!');window.history.back();</script>";
             exit;
         } else {
             if (move_uploaded_file($nmgambar, $target_dir)) {
-                $ft_blkng = $ft_blkng;
+                $ft_blkg = $ft_blkg;
             } else {
                 echo "<script>alert('Gagal upload gambar belakang!');window.history.back();</script>";
                 exit;
             }
         }
     } else {
-        $ft_blkng = $ft_blkng_asli;
+        $ft_blkg = $ft_blkg_asli;
     }
 
     $ft_interior = 'Interior' . $this->load->post('no_plat');
@@ -200,7 +200,7 @@ public function UpdateMobil()
         'transmisi' => $this->load->post('transmisi'),
         'thn_buat' => $this->load->post('thn_buat'),
         'ft_depan' => $ft_depan,
-        'ft_blkng' => $ft_blkng,
+        'ft_blkg' => $ft_blkg,
         'ft_interior' => $ft_interior,
         'hrg_hari' => $this->load->post('hrg_hari'),
         'cttn_unit' => $this->load->post('cttn_unit'),
@@ -225,12 +225,12 @@ public function UpdateMobil()
         $mobil = $this->load->model('m_master/Mobil_M');
         $dt['Gambar_Mobil'] = $mobil->detailmobil($no_plat);
         $ft_depan = $dt['Gambar_Mobil']['ft_depan'];
-        $ft_blkng = $dt['Gambar_Mobil']['ft_blkng'];
+        $ft_blkg = $dt['Gambar_Mobil']['ft_blkg'];
         $ft_interior = $dt['Gambar_Mobil']['ft_interior'];
         $hapus = $mobil->HapusDtMobil($no_plat);
         if ($hapus) {
             $folder = dirname(__DIR__, 2) . '/img/';
-            $gambar = [$ft_depan, $ft_blkng, $ft_interior];
+            $gambar = [$ft_depan, $ft_blkg, $ft_interior];
             foreach ($gambar as $file) {
                 if (!empty($file) && file_exists($folder . $file)) {
                     unlink($folder . $file);

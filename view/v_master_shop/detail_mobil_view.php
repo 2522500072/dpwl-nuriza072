@@ -25,7 +25,7 @@
 
                     <div class="carousel-item">
                         <img class="d-block w-100"
-                            src="<?= base_url('img/' . rawurlencode($mobil['ft_blkng'])) ?>"
+                            src="<?= base_url('img/' . rawurlencode($mobil['ft_blkg'])) ?>"
                             alt="Foto Belakang"
                             style="height:260px; object-fit:cover;">
                     </div>

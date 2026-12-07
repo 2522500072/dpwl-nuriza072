@@ -60,8 +60,8 @@
                               onerror="this.style.display='none';">
                             <br>
                           <?php endif; ?>
-                          <?php if (!empty($m['ft_blkng'])) : ?>
-                            <img src="<?= base_url('img/' . $m['ft_blkng']) ?>"
+                          <?php if (!empty($m['ft_blkg'])) : ?>
+                            <img src="<?= base_url('img/' . $m['ft_blkg']) ?>"
                               style="width: 80px; height: 40px; object-fit: cover;"
                               alt="Foto Belakang Mobil"
                               onerror="this.style.display='none';">
