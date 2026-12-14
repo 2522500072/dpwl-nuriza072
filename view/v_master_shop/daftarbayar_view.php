@@ -105,6 +105,26 @@
                                             <i class="fas fa-money-bill-wave"></i>
                                             Pembayaran
                                         </a>
+                                        <?php elseif ($s['status_sewa'] == 'DP') : ?>
+    <button class="btn btn-secondary btn-sm" disabled>
+        <i class="fas fa-lock"></i>
+        Pembayaran
+    </button><br>
+    <a href="<?= base_url('Bayar_C/pelunasan/' . $s['kode_sewa']) ?>"
+        class="btn btn-danger btn-sm">
+        <i class="fas fa-money-bill-wave"></i>
+        Pelunasan
+    </a>
+<?php elseif ($s['status_sewa'] == 'Lunas') : ?>
+    <button class="btn btn-secondary btn-sm" disabled>
+        <i class="fas fa-lock"></i>
+        Pembayaran
+    </button><br>
+    <button class="btn btn-secondary btn-sm" disabled>
+        <i class="fas fa-lock"></i>
+        Pelunasan
+    </button><br>
+
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

@@ -191,4 +191,14 @@ public function ajukantransaksi($kode_sewa)
             </script>";
         }
     }
+    public function data_bayar()
+{
+    $info['nm_user'] = explode('@', $this->session->userdata('emailuser'))[0];
+    $model = $this->load->model('m_shop/Sewa_M');
+    $dt['dtbayar'] = $model->databayar();
+    $this->load->view('layout/header');
+    $this->load->view('layout/sidebar', $info);
+    $this->load->view('v_master/databayar_view', $dt);
+    $this->load->view('layout/footer');
+}
 }
