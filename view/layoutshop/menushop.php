@@ -24,13 +24,15 @@
                                 </div>
                             </div>
                             <div class="nav-item dropdown">
-                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
+                                <a href="" class="nav-link dropdown-toggle" data-toggle="dropdown">Pages</a>
                                 <div class="dropdown-menu rounded-0 m-0">
                                     <a href="cart.html" class="dropdown-item">Shopping Cart</a>
                                     <a href="checkout.html" class="dropdown-item">Checkout</a>
-                                </div>
+                            </div>
                             </div>
                             <a href="contact.html" class="nav-item nav-link">Contact</a>
+                            <a href="<?= base_url('Bayar_C/daftarpembayaran') ?>" class="nav-item nav-link">Daftar Pembayaran</a>
+                            <a href="<?= base_url('Bayar_C/pembayaran') ?>" class="nav-item nav-link">Pembayaran</a>
                         </div>
                     </div>
                 </nav>
@@ -44,15 +46,15 @@
         <i class="fa fa-angle-double-up"></i>
     </a>
 
-    <!-- JavaScript Libraries -->
-    <script src="<?= base_url('assets/') ?>lib/easing/jquery-3.4.1.min.js"></script>
-    <script src="<?= base_url('assets/') ?>lib/easing/bootstrap.bundle.min.js"></script>
-    <script src="<?= base_url('assets/') ?>lib/easing/easing.min.js"></script>
-    <script src="<?= base_url('assets/') ?>lib/owlcarousel/owl.carousel.min.js"></script>
+<!-- JavaScript Libraries -->
+<script src="<?= base_url('assets/') ?>lib/easing/jquery-3.4.1.min.js"></script>
+<script src="<?= base_url('assets/') ?>lib/easing/bootstrap.bundle.min.js"></script>
+<script src="<?= base_url('assets/') ?>lib/easing/easing.min.js"></script>
+<script src="<?= base_url('assets/') ?>lib/owlcarousel/owl.carousel.min.js"></script>
 
-    <!-- Contact Javascript File -->
-    <script src="mail/jqBootstrapValidation.min.js"></script>
-    <script src="mail/contact.js"></script>
+<!-- Contact Javascript File -->
+<script src="<?= base_url('assets/') ?>mail/jqBootstrapValidation.min.js"></script>
+<script src="<?= base_url('assets/') ?>mail/contact.js"></script>
 
-    <!-- Template Javascript -->
-    <script src="<?= base_url('assets/') ?>js/main.js"></script>
+<!-- Template Javascript -->
+<script src="<?= base_url('assets/') ?>js/main.js"></script>

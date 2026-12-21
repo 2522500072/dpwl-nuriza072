@@ -3,3 +3,4 @@
 # membuat file  Penyewa_M072.php #
 # Penyewa_C072 #
 # simpan #
+# assalamualaikum #
