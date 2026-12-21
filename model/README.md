@@ -3,3 +3,4 @@
 # membuat file Penyewa_M072.PHP #
 # menambahkan kode baru Penyewa #
 # simpan #
+# waalaikumsalam #
