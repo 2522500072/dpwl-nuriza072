@@ -38,6 +38,7 @@
                                         <th>Data Pemyewa</th>
                                         <th>Mobil yang disewa</th>
                                         <th>Status bayar</th>
+                                        <th>Tanggal Verifikasi</th>
                                         <th>Aksi</th>
                                     </tr>
                                 </thead>
@@ -77,6 +78,11 @@
                                                     <?php elseif ($s['jns_byr'] == 'Pelunasan') : ?>
                                                         <?= 'Pelunasan : Rp. ' . number_format($s['sisa'], 0, ',', '.') ?>
                                                     <?php endif; ?>
+                                                </td>
+                                                       <td>
+                                                    <?= !empty($s['tgl_wkt_ver'])
+                                                        ? date('d M Y H:i', strtotime($s['tgl_wkt_ver']))
+                                                        : 'Belum Diverifikasi' ?>
                                                 </td>
                                                 <!-- Aksi -->
                                                 <td>

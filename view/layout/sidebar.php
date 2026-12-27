@@ -80,8 +80,8 @@
                   </a>
                 </li>
                 <li class="nav-item">
-                  <a href="#" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
+                   <a href="<?= base_url('Kembali_C/index') ?>" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
                     <p>Data Kembali</p>
                   </a>
                 </li>

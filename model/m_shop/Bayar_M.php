@@ -97,14 +97,27 @@ public function simpanPembayaran($data)
 
         return $hasil;
     }
+
 public function ver_bayar($kode_bayar)
 {
     $sql = "UPDATE bayar
-        SET sttus_byr = 'Lunas'
-        WHERE kode_bayar = ?";
+            SET sttus_byr = 'Lunas',
+                tgl_wkt_ver = NOW()
+            WHERE kode_bayar = ?";
+
     $stmt = $this->db->prepare($sql);
+
+    if (!$stmt) {
+        die("Error Prepare: " . $this->db->error);
+    }
+
     $stmt->bind_param("s", $kode_bayar);
     $hasil = $stmt->execute();
+
+    if (!$hasil) {
+        die("Error Execute: " . $stmt->error);
+    }
+
     $stmt->close();
     return $hasil;
 }
