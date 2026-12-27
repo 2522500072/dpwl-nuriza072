@@ -5,3 +5,4 @@
 # simpan #
 # assalamualaikum #
 # duh #
+# kembali c "
